@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arca.silvaquieta.com/sitemap.xml
