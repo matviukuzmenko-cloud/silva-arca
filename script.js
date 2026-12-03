@@ -8,7 +8,7 @@
   };
   const lang = () => (root.lang === 'en' ? 'en' : 'ru');
 
-  const GH_REPO = 'matviukuzmenko-cloud/silva-quieta';
+  const GH_REPO = 'matviikuzmenko-cloud/silva-quieta';
   const GH_API = 'https://api.github.com/repos/' + GH_REPO;
   const CACHE_KEY = 'silva-gh-stats-v2';
   let stats = null;
@@ -46,7 +46,7 @@
     stats = readCache();
     renderStats();
     if (stats && stats.t && Date.now() - stats.t < 300000) return; // 5-min cache
-    const get = (url) => fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
+    const get = (url) => fetch(url, {})
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
     Promise.all([get(GH_API + '/releases?per_page=100'), get(GH_API).catch(() => null)])
       .then(([releases, repo]) => {
@@ -494,7 +494,7 @@
   checkSite();
   window.addEventListener('pageshow', (e) => { if (e.persisted) checkSite(); });
 
-  loadStats();
+  /* stats: shared/silva.js */
 
   const tv = $('#arca-video');
   if (tv) {
