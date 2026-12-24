@@ -7,6 +7,7 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
   const lang = () => (root.lang === 'en' ? 'en' : 'ru');
+  if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) root.classList.add('is-apple'); // символ Apple есть только в шрифтах Apple
 
   const GH_REPO = 'matviukuzmenko-cloud/silva-quieta';
   const GH_API = 'https://api.github.com/repos/' + GH_REPO;
@@ -41,7 +42,7 @@
     } catch (e) {}
     return null;
   }
-  function loadStats() {
+  function loadStats() { return;
     if (!window.fetch || !$('.js-dl-total, .js-stars, [data-asset], [data-app], [data-adate]')) return;
     stats = readCache();
     renderStats();
@@ -495,18 +496,6 @@
   window.addEventListener('pageshow', (e) => { if (e.persisted) checkSite(); });
 
   /* stats: shared/silva.js */
-
-  const tv = $('#arca-video');
-  if (tv) {
-    const fallback = () => { tv.controls = true; };
-    const play = () => { const p = tv.play(); if (p && p.catch) p.catch(fallback); };
-    if (reduced) fallback();
-    else if ('IntersectionObserver' in window) {
-      new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) play(); else tv.pause(); }), { threshold: 0.2 }).observe(tv);
-    } else play();
-    tv.addEventListener('error', fallback);
-  }
-
 })();
 
 /* Автообновление кэша: если на сервере изменились страница, CSS или JS,
@@ -540,3 +529,6 @@
       .catch(() => {});
   } catch (e) {}
 })();
+
+/* Зимний снег */
+document.head.appendChild(Object.assign(document.createElement('script'), { src: 'snow.js?v=1' }));
